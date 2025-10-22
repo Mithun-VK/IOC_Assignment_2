@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<robot name="mybot">
+
+  <!-- Define materials -->
+  <material name="blue">
+    <color rgba="0.0 0.0 1.0 1.0"/>
+  </material>
+  <material name="red">
+    <color rgba="1.0 0.0 0.0 1.0"/>
+  </material>
+  <material name="green">
+    <color rgba="0.0 1.0 0.0 1.0"/>
+  </material>
+
+  <!-- Base link -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.4 0.4 0.1"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <!-- Upper arm -->
+  <link name="link1">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.5"/>
+      </geometry>
+      <!-- offset link1 so motion is visible -->
+      <origin xyz="0.3 0 0.25" rpy="0 0 0"/>
+      <material name="red"/>
+    </visual>
+  </link>
+
+  <!-- Lower arm -->
+  <link name="link2">
+    <visual>
+      <geometry>
+        <cylinder radius="0.04" length="0.4"/>
+      </geometry>
+      <!-- offset so it's clearly visible from link1 -->
+      <origin xyz="0.2 0 0.2" rpy="0 0 0"/>
+      <material name="green"/>
+    </visual>
+  </link>
+
+  <!-- Joint 1 (shoulder rotation) -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
+  </joint>
+
+  <!-- Joint 2 (elbow rotation) -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0.6 0 0.25" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
+  </joint>
+
+</robot>
+
+
