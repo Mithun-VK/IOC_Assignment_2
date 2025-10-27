@@ -22,7 +22,7 @@ setup(
     description='Simple robot URDF project with RViz and joint control',
     license='MIT',
     tests_require=['pytest'],
-    entry_points={
+    entry_points={ 
         'console_scripts': [],
     },
 )

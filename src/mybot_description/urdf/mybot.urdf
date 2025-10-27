@@ -21,7 +21,7 @@
       <material name="blue"/>
     </visual>
   </link>
-
+ 
   <!-- Upper arm -->
   <link name="link1">
     <visual>
